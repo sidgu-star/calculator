@@ -2,25 +2,49 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Simple Calculator</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; margin-top: 50px; }
+        #calculator { display: inline-block; padding: 20px; border: 1px solid #ccc; border-radius: 10px; }
+        input[type="text"] { width: 175px; font-size: 1.2em; margin-bottom: 10px; }
+        button { font-size: 1em; margin: 2px; width: 40px; height: 40px; }
+    </style>
 </head>
 <body>
-    <h1>Simple Calculator</h1>
-    <form>
-        <input type="text" id="num1" placeholder="First Number">
-        <input type="text" id="num2" placeholder="Second Number">
+    <div id="calculator">
+        <input type="text" id="display" readonly>
         <br>
-        <button type="button" onclick="calculate()">Calculate</button>
-    </form>
-    <h2>Result: <span id="result"></span></h2>
-
+        <button onclick="append('1')">1</button>
+        <button onclick="append('2')">2</button>
+        <button onclick="append('3')">3</button>
+        <button onclick="append('+')">+</button><br>
+        <button onclick="append('4')">4</button>
+        <button onclick="append('5')">5</button>
+        <button onclick="append('6')">6</button>
+        <button onclick="append('-')">-</button><br>
+        <button onclick="append('7')">7</button>
+        <button onclick="append('8')">8</button>
+        <button onclick="append('9')">9</button>
+        <button onclick="append('*')">*</button><br>
+        <button onclick="append('0')">0</button>
+        <button onclick="clearDisplay()">C</button>
+        <button onclick="calculate()">=</button>
+        <button onclick="append('/')">/</button>
+    </div>
     <script>
+        function append(char) {
+            document.getElementById('display').value += char;
+        }
+        function clearDisplay() {
+            document.getElementById('display').value = '';
+        }
         function calculate() {
-            const num1 = parseFloat(document.getElementById('num1').value);
-            const num2 = parseFloat(document.getElementById('num2').value);
-            const result = num1 + num2;
-            document.getElementById('result').innerText = result;
+            let expr = document.getElementById('display').value;
+            try {
+                document.getElementById('display').value = eval(expr);
+            } catch {
+                document.getElementById('display').value = 'Error';
+            }
         }
     </script>
 </body>
